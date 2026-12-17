@@ -24,18 +24,19 @@
         <java.version>17</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <docker.image.prefix>shortcut</docker.image.prefix>
-        <spring-boot.version>4.1.2</spring-boot.version>
+        <spring-boot.version>4.2.0</spring-boot.version>
         <testcontainers.version>2.0.5</testcontainers.version>
-        <shedlock.version>7.10.1</shedlock.version>
+        <shedlock.version>7.12.0</shedlock.version>
         <uuid.generator.version>5.2.0</uuid.generator.version>
         <tsid.generator.version>2.1.4</tsid.generator.version>
         <jakart.mail.version>2.1.5</jakart.mail.version>
-        <kotest.version>6.2.6</kotest.version>
-        <mockk.version>1.14.11</mockk.version>
-        <loki-logback-appender.version>2.0.3</loki-logback-appender.version>
+        <kotest.version>6.2.7</kotest.version>
+        <mockk.version>1.14.13</mockk.version>
+        <loki-logback-appender.version>2.1.1</loki-logback-appender.version>
+        <logback.version>1.6.8</logback.version>
     </properties>
 
     <dependencyManagement>
@@ -73,6 +74,17 @@
                 <version>${testcontainers.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- loki-logback-appender 2.1.1 requires Logback 1.6.8; overrides Boot 4.2.0 BOM (1.6.6). -->
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>${logback.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-core</artifactId>
+                <version>${logback.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
@@ -158,7 +170,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.5.6</version>
+                    <version>3.7.0</version>
                 </plugin>
             </plugins>
         </pluginManagement>

@@ -24,11 +24,11 @@
 
 Версии — факты по корневому `pom.xml`, POM модулей и `.mvn/wrapper/maven-wrapper.properties`; нормативные требования к стеку — `openspec/specs/platform/stack/spec.md`.
 
-- Java 17, Kotlin 2.4.21 (`kotlin.version` переопределяет управляемую Boot версию), Spring Boot 4.1.2 (BOM `spring-boot-dependencies`): Spring Framework 7, Spring Kafka 4.1.2, Jackson 3 (managed 3.1.7).
+- Java 17, Kotlin 2.5.0 (`kotlin.version` переопределяет управляемую Boot версию 2.4.21), Spring Boot 4.2.0 (BOM `spring-boot-dependencies`): Spring Framework 7.1.0, Spring Kafka 4.2.0, Jackson 3 (managed 3.1.8).
 - Jackson 3: координаты `tools.jackson.*`, аннотации остались `com.fasterxml.jackson.annotation`; Jackson 2 (databind/core) в коде отсутствует.
-- Тесты: Kotest 6.2.6 (`io.kotest:*`), MockK 1.14.11 (`mockk-jvm`), Testcontainers 2.0.5 (BOM). SpringMockK удалён: в коде не использовался, версии под Boot 4 нет.
-- Прочее: ShedLock 7.10.1, `java-uuid-generator` 5.2.0, `hypersistence-tsid` 2.1.4, Jakarta Mail API 2.1.5, `loki-logback-appender` 2.0.3 (2.1.0 требует Logback 1.6, Boot 4.1.2 управляет 1.5.38).
-- Сборка: Maven 3.9.16 через Maven Wrapper 3.3.4; `maven-surefire-plugin` 3.5.6 закреплён в `pluginManagement` (версия Boot 4.1.2-managed; дефолт Maven 3.9.16 — 3.5.4) для стабильного репортинга Kotest 6 / JUnit Platform 6.
+- Тесты: Kotest 6.2.7 (`io.kotest:*`), MockK 1.14.13 (`mockk-jvm`), Testcontainers 2.0.5 (BOM). SpringMockK удалён: в коде не использовался, версии под Boot 4 нет.
+- Прочее: ShedLock 7.12.0, `java-uuid-generator` 5.2.0, `hypersistence-tsid` 2.1.4, Jakarta Mail API 2.1.5, `loki-logback-appender` 2.1.1; Logback 1.6.8 закреплён в `dependencyManagement` (2.1.1 требует 1.6.8, Boot 4.2.0 BOM управляет 1.6.6).
+- Сборка: Maven 3.9.16 через Maven Wrapper 3.3.4; `maven-surefire-plugin` 3.7.0 закреплён в `pluginManagement` (Boot 4.2.0 BOM управляет 3.6.1; дефолт Maven 3.9.16 — 3.5.4) для стабильного репортинга Kotest 6 / JUnit Platform 6.
 
 ## Тестовая инфраструктура
 

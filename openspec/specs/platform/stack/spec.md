@@ -8,7 +8,7 @@ Define the language, framework, build, persistence, messaging, observability, an
 
 ### Requirement: Language and framework versions
 
-The backend SHALL use Java 17, Kotlin 2.4.21, Spring Boot 4.1.2 (Jackson 3, `tools.jackson.*`; JSON annotations remain `com.fasterxml.jackson.annotation`), and Maven 3.9.16 through Maven Wrapper 3.3.4.
+The backend SHALL use Java 17, Kotlin 2.5.0, Spring Boot 4.2.0 (Jackson 3, `tools.jackson.*`; JSON annotations remain `com.fasterxml.jackson.annotation`), and Maven 3.9.16 through Maven Wrapper 3.3.4.
 
 #### Scenario: Build toolchain
 
@@ -26,7 +26,7 @@ The backend SHALL use Java 17, Kotlin 2.4.21, Spring Boot 4.1.2 (Jackson 3, `too
 
 ### Requirement: Supporting libraries
 
-The backend SHALL use ShedLock 7.10.1, `java-uuid-generator` 5.2.0, Jakarta Mail API 2.1.5, and `loki-logback-appender` 2.0.3.
+The backend SHALL use ShedLock 7.12.0, `java-uuid-generator` 5.2.0, Jakarta Mail API 2.1.5, and `loki-logback-appender` 2.1.1 with Logback 1.6.8.
 
 #### Scenario: Scheduled jobs
 
@@ -62,7 +62,7 @@ The services SHALL expose Actuator and Prometheus metrics and SHALL use Micromet
 
 ### Requirement: Test stack
 
-Tests SHALL use Kotest 6.2.6, MockK 1.14.11, JUnit Platform, and Testcontainers 2.0.5 where infrastructure is required.
+Tests SHALL use Kotest 6.2.7, MockK 1.14.13, JUnit Platform, and Testcontainers 2.0.5 where infrastructure is required.
 
 #### Scenario: Unit test
 
